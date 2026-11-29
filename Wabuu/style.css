@@ -219,7 +219,26 @@ em { color: var(--rose); font-style: italic; }
   .memory-card strong { font-size: 16px; }
   .memory-dialog-card { grid-template-columns: 1fr; }
   .memory-dialog-photo { min-height: 300px; max-height: 42dvh; }
-  .memory-dialog-photo.show-full-frame { min-height: 0; }
+  .memory-dialog-photo.show-full-frame {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    background: #f2dedc;
+  }
+  .memory-dialog-photo.show-full-frame img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 42dvh;
+    object-fit: contain;
+  }
   .memory-dialog-story { padding: 28px 24px 26px; }
   .memory-dialog-story h2 { padding-right: 20px; }
   .memory-dialog-story > p:last-of-type { margin-top: 14px; font-size: 14px; }
