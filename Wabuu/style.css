@@ -89,6 +89,7 @@ em { color: var(--rose); font-style: italic; }
 .memory-dialog-close { position: absolute; z-index: 4; top: 14px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--rose-deep); background: rgba(255,255,255,.9); font-size: 25px; line-height: 1; }
 .memory-dialog-photo { min-height: 430px; background: #f2dedc; box-shadow: none; }
 .memory-dialog-photo::before { inset: 12px; }
+.memory-dialog-photo.show-full-frame img { object-fit: contain; }
 .memory-dialog-story { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 5vw, 52px); }
 .memory-dialog-story .kicker { margin-bottom: 15px; }
 .memory-dialog-story h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
@@ -218,6 +219,7 @@ em { color: var(--rose); font-style: italic; }
   .memory-card strong { font-size: 16px; }
   .memory-dialog-card { grid-template-columns: 1fr; }
   .memory-dialog-photo { min-height: 300px; max-height: 42dvh; }
+  .memory-dialog-photo.show-full-frame { min-height: 0; }
   .memory-dialog-story { padding: 28px 24px 26px; }
   .memory-dialog-story h2 { padding-right: 20px; }
   .memory-dialog-story > p:last-of-type { margin-top: 14px; font-size: 14px; }
