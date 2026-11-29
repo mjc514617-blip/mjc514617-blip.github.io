@@ -33,6 +33,11 @@ const responseActivity = document.getElementById("responseActivity");
 const responseStatus = document.getElementById("responseStatus");
 const responseSubmit = responseForm.querySelector("button[type='submit']");
 const finalConfirmation = document.getElementById("finalConfirmation");
+const keepsakeDate = document.getElementById("keepsakeDate");
+const keepsakeTime = document.getElementById("keepsakeTime");
+const keepsakeActivity = document.getElementById("keepsakeActivity");
+const keepsakeNote = document.getElementById("keepsakeNote");
+const savePlanButton = document.getElementById("savePlanButton");
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
@@ -200,6 +205,11 @@ responseForm.addEventListener("submit", async (event) => {
 
     responseStatus.textContent = "Sent successfully — your date plan is on its way ♡";
     responseStatus.classList.add("success");
+    keepsakeDate.textContent = responseDate.value;
+    keepsakeTime.textContent = responseTime.value;
+    keepsakeActivity.textContent = responseActivity.value;
+    keepsakeNote.textContent = document.getElementById("responseMessage").value.trim();
+    keepsakeNote.classList.toggle("hidden", !keepsakeNote.textContent);
     finalConfirmation.classList.remove("hidden");
   } catch (error) {
     console.error("Unable to send the date plan.", error);
@@ -209,6 +219,8 @@ responseForm.addEventListener("submit", async (event) => {
     responseSubmit.disabled = false;
   }
 });
+
+savePlanButton.addEventListener("click", () => window.print());
 
 editChoices.addEventListener("click", () => {
   dateForm.classList.remove("hidden");
@@ -220,6 +232,8 @@ editChoices.addEventListener("click", () => {
   responseForm.classList.add("hidden");
   responseStatus.textContent = "";
   finalConfirmation.classList.add("hidden");
+  keepsakeNote.textContent = "";
+  keepsakeNote.classList.add("hidden");
 });
 
 musicToggle.addEventListener("click", async () => {

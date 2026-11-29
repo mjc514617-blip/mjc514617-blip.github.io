@@ -185,8 +185,16 @@
             </form>
             <div class="final-confirmation hidden" id="finalConfirmation" aria-live="polite">
               <span aria-hidden="true">✦</span>
-              <strong>Your little plan is on its way.</strong>
-              <p>I’m already looking forward to seeing you. ♡</p>
+              <p class="keepsake-kicker">A LITTLE KEEPSAKE</p>
+              <h3>Your date is becoming a memory.</h3>
+              <p class="keepsake-intro">Your plan has been sent. I’m already looking forward to seeing you. ♡</p>
+              <dl class="keepsake-details">
+                <div><dt>Our date</dt><dd id="keepsakeDate"></dd></div>
+                <div><dt>Our time</dt><dd id="keepsakeTime"></dd></div>
+                <div><dt>Our plan</dt><dd id="keepsakeActivity"></dd></div>
+              </dl>
+              <p class="keepsake-note hidden" id="keepsakeNote"></p>
+              <button class="button button-primary save-plan-button" id="savePlanButton" type="button">Save / print this plan <span aria-hidden="true">♡</span></button>
             </div>
             <button class="text-button edit-choices hidden" id="editChoices" type="button">Edit my choices <span aria-hidden="true">↺</span></button>
           </div>
