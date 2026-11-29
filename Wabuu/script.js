@@ -42,6 +42,7 @@ const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
 const memoryDialog = document.getElementById("memoryDialog");
+const memoryDialogCard = document.querySelector(".memory-dialog-card");
 const memoryDialogClose = document.getElementById("memoryDialogClose");
 const memoryDialogPhoto = document.getElementById("memoryDialogPhoto");
 const memoryDialogImage = document.getElementById("memoryDialogImage");
@@ -101,7 +102,9 @@ document.querySelectorAll("img[data-fallback]").forEach((image) => {
 function showMemory(index) {
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
-  memoryDialogPhoto.classList.toggle("show-full-frame", activeMemoryIndex === 0);
+  const isPortraitMemory = activeMemoryIndex === 0;
+  memoryDialogCard.classList.toggle("show-full-memory", isPortraitMemory);
+  memoryDialogPhoto.classList.toggle("show-full-frame", isPortraitMemory);
   memoryDialogImage.src = memory.image;
   memoryDialogImage.alt = memory.alt;
   memoryDialogTitle.textContent = memory.title;

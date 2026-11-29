@@ -86,10 +86,14 @@ em { color: var(--rose); font-style: italic; }
 .memory-dialog[open] { animation: memory-dialog-in .28s ease both; }
 @keyframes memory-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .memory-dialog-card { position: relative; display: grid; grid-template-columns: 1fr .9fr; align-items: stretch; min-height: 430px; }
+.memory-dialog-card.show-full-memory { grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); min-height: 0; }
 .memory-dialog-close { position: absolute; z-index: 4; top: 14px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--rose-deep); background: rgba(255,255,255,.9); font-size: 25px; line-height: 1; }
 .memory-dialog-photo { min-height: 430px; background: #f2dedc; box-shadow: none; }
 .memory-dialog-photo::before { inset: 12px; }
-.memory-dialog-photo.show-full-frame img { object-fit: contain; }
+.memory-dialog-photo.show-full-frame { display: block; min-height: 0; height: auto; aspect-ratio: 563 / 788; background: #f2dedc; }
+.memory-dialog-photo.show-full-frame::before,
+.memory-dialog-photo.show-full-frame .photo-note { display: none; }
+.memory-dialog-photo.show-full-frame img { position: relative; inset: auto; display: block; width: 100%; height: 100%; object-fit: contain; }
 .memory-dialog-story { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 5vw, 52px); }
 .memory-dialog-story .kicker { margin-bottom: 15px; }
 .memory-dialog-story h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
@@ -219,26 +223,17 @@ em { color: var(--rose); font-style: italic; }
   .memory-card-wide .memory-photo { height: 260px; }
   .memory-card strong { font-size: 16px; }
   .memory-dialog-card { grid-template-columns: 1fr; }
+  .memory-dialog-card.show-full-memory { grid-template-columns: 1fr; }
   .memory-dialog-photo { min-height: 300px; max-height: 42dvh; }
   .memory-dialog-photo.show-full-frame {
     display: block;
     min-height: 0;
     max-height: none;
     height: auto;
-    aspect-ratio: 563 / 788;
-    background: #f2dedc;
   }
-  .memory-dialog-photo.show-full-frame::before,
-  .memory-dialog-photo.show-full-frame .photo-note { display: none; }
   .memory-dialog-photo.show-full-frame img {
-    position: relative;
-    inset: auto;
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
+    max-width: 100%;
     max-height: none;
-    object-fit: contain;
   }
   .memory-dialog-story { padding: 28px 24px 26px; }
   .memory-dialog-story h2 { padding-right: 20px; }
