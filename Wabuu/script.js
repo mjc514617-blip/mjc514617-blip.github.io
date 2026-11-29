@@ -41,6 +41,37 @@ const savePlanButton = document.getElementById("savePlanButton");
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
+const memoryDialog = document.getElementById("memoryDialog");
+const memoryDialogClose = document.getElementById("memoryDialogClose");
+const memoryDialogImage = document.getElementById("memoryDialogImage");
+const memoryDialogNumber = document.getElementById("memoryDialogNumber");
+const memoryDialogTitle = document.getElementById("memoryDialogTitle");
+const memoryDialogText = document.getElementById("memoryDialogText");
+const memoryPrevious = document.getElementById("memoryPrevious");
+const memoryNext = document.getElementById("memoryNext");
+
+// Personalize each longer story here with the real memory behind its photo.
+const memories = [
+  {
+    image: "images/memory-01.jpg",
+    alt: "A favorite memory together",
+    title: "The kind of happy that lingers.",
+    story: "This is one of those moments I can look back on and smile. I’m grateful we got to share it, and I hope we keep making memories that feel just as special."
+  },
+  {
+    image: "images/memory-02.jpg",
+    alt: "A favorite memory together",
+    title: "Our little world, our own pace.",
+    story: "I love looking back at this and remembering how good it feels to share a moment with you. Wherever we go, being together is what makes it meaningful."
+  },
+  {
+    image: "images/memory-03.jpg",
+    alt: "A favorite memory together",
+    title: "Here is to all the ones still to come.",
+    story: "This page holds a little space for the memories we haven’t made yet. I’m excited for the simple plans, unexpected laughs, and new stories waiting for us."
+  }
+];
+let activeMemoryIndex = 0;
 
 const today = new Date();
 dateChoice.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -64,6 +95,34 @@ document.querySelectorAll("img[data-fallback]").forEach((image) => {
   image.addEventListener("error", () => {
     image.closest(".photo-placeholder").classList.add("image-missing");
   });
+});
+
+function showMemory(index) {
+  activeMemoryIndex = (index + memories.length) % memories.length;
+  const memory = memories[activeMemoryIndex];
+  memoryDialogImage.src = memory.image;
+  memoryDialogImage.alt = memory.alt;
+  memoryDialogTitle.textContent = memory.title;
+  memoryDialogNumber.textContent = `A MEMORY TO KEEP · 0${activeMemoryIndex + 1}`;
+  memoryDialogText.textContent = memory.story;
+  memoryPrevious.disabled = activeMemoryIndex === 0;
+  memoryNext.disabled = activeMemoryIndex === memories.length - 1;
+  memoryDialog.showModal();
+}
+
+document.querySelectorAll(".memory-open").forEach((button) => {
+  button.addEventListener("click", () => showMemory(Number(button.dataset.memoryIndex)));
+});
+
+memoryDialogClose.addEventListener("click", () => memoryDialog.close());
+memoryPrevious.addEventListener("click", () => {
+  if (activeMemoryIndex > 0) showMemory(activeMemoryIndex - 1);
+});
+memoryNext.addEventListener("click", () => {
+  if (activeMemoryIndex < memories.length - 1) showMemory(activeMemoryIndex + 1);
+});
+memoryDialog.addEventListener("click", (event) => {
+  if (event.target === memoryDialog) memoryDialog.close();
 });
 
 letterButton.addEventListener("click", () => {

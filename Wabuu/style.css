@@ -62,7 +62,10 @@ em { color: var(--rose); font-style: italic; }
 .section-heading { max-width: 530px; margin-bottom: 54px; }
 .section-heading > p:last-child { max-width: 350px; margin: 22px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: start; }
-.memory-card { margin: 0; padding: 11px 11px 20px; background: #fff; box-shadow: 0 16px 40px rgba(114,48,68,.09); }
+.memory-card { position: relative; margin: 0; padding: 11px 11px 20px; background: #fff; box-shadow: 0 16px 40px rgba(114,48,68,.09); transition: box-shadow .25s ease; }
+.memory-card:has(.memory-open:hover) { box-shadow: 0 24px 55px rgba(114,48,68,.16); }
+.memory-open { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; color: transparent; font-size: 0; }
+.memory-open:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px; }
 .memory-card-tall { transform: rotate(-2deg); }
 .memory-card-offset { margin-top: 75px; transform: rotate(2.5deg); }
 .memory-card-wide { grid-column: span 2; width: 57%; justify-self: center; transform: rotate(-1deg); margin-top: 28px; }
@@ -74,6 +77,24 @@ em { color: var(--rose); font-style: italic; }
 .memory-card figcaption span { display: block; margin-bottom: 8px; color: var(--rose); font-size: 10px; letter-spacing: .13em; }
 .memory-card strong { display: block; font: 500 19px/1.25 "Playfair Display", Georgia, serif; }
 .memory-card small { display: block; margin-top: 8px; color: #ab8c93; font-size: 11px; }
+.memory-card .memory-link { margin-top: 13px; color: var(--rose-deep); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.memory-link span { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
+.memory-card:has(.memory-open:hover) .memory-link span,
+.memory-card:focus-within .memory-link span { transform: translate(3px, -2px); }
+.memory-dialog { width: min(820px, calc(100vw - 32px)); max-width: none; max-height: min(700px, calc(100dvh - 32px)); padding: 0; overflow: auto; border: 1px solid rgba(255,255,255,.8); border-radius: 18px; color: var(--ink); background: var(--cream); box-shadow: 0 30px 100px rgba(53,26,36,.32); }
+.memory-dialog::backdrop { background: rgba(48,29,36,.58); backdrop-filter: blur(5px); }
+.memory-dialog[open] { animation: memory-dialog-in .28s ease both; }
+@keyframes memory-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.memory-dialog-card { position: relative; display: grid; grid-template-columns: 1fr .9fr; align-items: stretch; min-height: 430px; }
+.memory-dialog-close { position: absolute; z-index: 4; top: 14px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--rose-deep); background: rgba(255,255,255,.9); font-size: 25px; line-height: 1; }
+.memory-dialog-photo { min-height: 430px; background: #f2dedc; box-shadow: none; }
+.memory-dialog-photo::before { inset: 12px; }
+.memory-dialog-story { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 5vw, 52px); }
+.memory-dialog-story .kicker { margin-bottom: 15px; }
+.memory-dialog-story h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.memory-dialog-story > p:last-of-type { margin: 20px 0 0; color: var(--muted); font: 15px/1.9 "DM Sans", Arial, sans-serif; white-space: pre-line; }
+.memory-dialog-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; }
+.memory-dialog-nav .text-button:disabled { opacity: .4; cursor: not-allowed; }
 .timeline-section { padding: 35px 0 120px; }
 .memory-timeline { position: relative; max-width: 700px; margin: 0 auto; padding: 0; list-style: none; }
 .memory-timeline::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 19px; width: 1px; background: var(--line); }
@@ -195,6 +216,12 @@ em { color: var(--rose); font-style: italic; }
   .memory-card-offset .memory-photo { height: 285px; }
   .memory-card-wide .memory-photo { height: 260px; }
   .memory-card strong { font-size: 16px; }
+  .memory-dialog-card { grid-template-columns: 1fr; }
+  .memory-dialog-photo { min-height: 300px; max-height: 42dvh; }
+  .memory-dialog-story { padding: 28px 24px 26px; }
+  .memory-dialog-story h2 { padding-right: 20px; }
+  .memory-dialog-story > p:last-of-type { margin-top: 14px; font-size: 14px; }
+  .memory-dialog-nav { margin-top: 22px; }
   .timeline-section { padding: 10px 0 85px; }
   .timeline-item strong { font-size: 19px; }
   .letter-section { padding: 78px 0 110px; }

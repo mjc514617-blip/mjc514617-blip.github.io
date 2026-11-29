@@ -45,19 +45,41 @@
       </div>
       <div class="memory-grid">
         <figure class="memory-card memory-card-tall reveal">
-          <div class="memory-photo photo-placeholder"><img src="images/memory-01.jpg" alt="Replace with a favorite memory" data-fallback="memory"></div>
-          <figcaption><span>01</span><strong>The kind of happy that lingers.</strong><small>The moments I wish I could replay.</small></figcaption>
+          <div class="memory-photo photo-placeholder"><img src="images/memory-01.jpg" alt="A favorite memory together" data-fallback="memory"></div>
+          <figcaption><span>01</span><strong>The kind of happy that lingers.</strong><small>The moments I wish I could replay.</small><small class="memory-link">Read the story <span aria-hidden="true">↗</span></small></figcaption>
+          <button class="memory-open" type="button" data-memory-index="0" aria-label="Read memory 1: The kind of happy that lingers"></button>
         </figure>
         <figure class="memory-card memory-card-offset reveal">
-          <div class="memory-photo photo-placeholder"><img src="images/memory-02.jpg" alt="Replace with a favorite memory" data-fallback="memory"></div>
-          <figcaption><span>02</span><strong>Our little world, our own pace.</strong><small>Somehow, everything feels lighter with you.</small></figcaption>
+          <div class="memory-photo photo-placeholder"><img src="images/memory-02.jpg" alt="A favorite memory together" data-fallback="memory"></div>
+          <figcaption><span>02</span><strong>Our little world, our own pace.</strong><small>Somehow, everything feels lighter with you.</small><small class="memory-link">Read the story <span aria-hidden="true">↗</span></small></figcaption>
+          <button class="memory-open" type="button" data-memory-index="1" aria-label="Read memory 2: Our little world, our own pace"></button>
         </figure>
         <figure class="memory-card memory-card-wide reveal">
-          <div class="memory-photo photo-placeholder"><img src="images/memory-03.jpg" alt="Replace with a favorite memory" data-fallback="memory"></div>
-          <figcaption><span>03</span><strong>Here is to all the ones still to come.</strong><small>Our next favorite memory is waiting.</small></figcaption>
+          <div class="memory-photo photo-placeholder"><img src="images/memory-03.jpg" alt="A favorite memory together" data-fallback="memory"></div>
+          <figcaption><span>03</span><strong>Here is to all the ones still to come.</strong><small>Our next favorite memory is waiting.</small><small class="memory-link">Read the story <span aria-hidden="true">↗</span></small></figcaption>
+          <button class="memory-open" type="button" data-memory-index="2" aria-label="Read memory 3: Here is to all the ones still to come"></button>
         </figure>
       </div>
     </section>
+
+    <dialog class="memory-dialog" id="memoryDialog" aria-labelledby="memoryDialogTitle">
+      <article class="memory-dialog-card">
+        <button class="memory-dialog-close" id="memoryDialogClose" type="button" aria-label="Close memory">×</button>
+        <div class="memory-dialog-photo photo-placeholder">
+          <img id="memoryDialogImage" src="" alt="">
+          <div class="photo-note"><span>♡</span><br>a moment<br>to keep</div>
+        </div>
+        <div class="memory-dialog-story">
+          <p class="kicker" id="memoryDialogNumber">A MEMORY TO KEEP</p>
+          <h2 id="memoryDialogTitle"></h2>
+          <p id="memoryDialogText"></p>
+          <div class="memory-dialog-nav">
+            <button class="text-button" id="memoryPrevious" type="button">← Previous</button>
+            <button class="text-button" id="memoryNext" type="button">Next →</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
 
     <section class="timeline-section section-shell">
       <div class="section-heading reveal">
