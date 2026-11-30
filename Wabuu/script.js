@@ -13,7 +13,6 @@ const timeChoice = document.getElementById("timeChoice");
 const dateVideo = document.getElementById("dateVideo");
 const dateVideoToggle = document.getElementById("dateVideoToggle");
 const dateVideoIcon = document.getElementById("dateVideoIcon");
-const dateVideoLabel = document.getElementById("dateVideoLabel");
 const timeTrigger = document.getElementById("timeTrigger");
 const timePicker = document.getElementById("timePicker");
 const timeOk = document.getElementById("timeOk");
@@ -281,8 +280,8 @@ backToQuestion.addEventListener("click", () => {
 function updateDateVideoControl(isPlaying) {
   dateVideoToggle.setAttribute("aria-pressed", String(isPlaying));
   dateVideoToggle.setAttribute("aria-label", isPlaying ? "Pause date video" : "Play date video");
+  dateVideoToggle.title = isPlaying ? "Pause date video" : "Play date video";
   dateVideoIcon.textContent = isPlaying ? "Ⅱ" : "▶";
-  dateVideoLabel.textContent = isPlaying ? "Pause video" : "Play video";
 }
 
 dateVideo.addEventListener("play", () => updateDateVideoControl(true));
@@ -291,9 +290,9 @@ dateVideo.addEventListener("error", () => {
   dateVideo.closest(".date-photo").classList.add("video-error");
   dateVideoToggle.disabled = true;
   dateVideoToggle.setAttribute("aria-label", "Date video could not be loaded");
-  dateVideoLabel.textContent = "Video unavailable";
+  dateVideoToggle.title = "Date video could not be loaded";
 });
-dateVideoToggle.addEventListener("click", async () => {
+async function toggleDateVideo() {
   if (dateVideo.paused) {
     try {
       await dateVideo.play();
@@ -303,7 +302,10 @@ dateVideoToggle.addEventListener("click", async () => {
   } else {
     dateVideo.pause();
   }
-});
+}
+
+dateVideo.addEventListener("click", toggleDateVideo);
+dateVideoToggle.addEventListener("click", toggleDateVideo);
 
 dateForm.addEventListener("submit", (event) => {
   event.preventDefault();

@@ -169,10 +169,12 @@ em { color: var(--rose); font-style: italic; }
 .date-photo .photo-note { font-size: 20px; }
 .date-photo .photo-stamp { bottom: 30px; }
 .date-photo.video-error .date-video { display: none; }
-.date-video-toggle { position: absolute; z-index: 4; top: 18px; right: 18px; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border: 1px solid rgba(145,55,79,.18); border-radius: 999px; padding: 8px 12px; color: var(--rose-deep); background: rgba(255,250,246,.94); box-shadow: 0 8px 20px rgba(53,26,36,.16); font-size: 11px; font-weight: 600; }
+.date-video { cursor: pointer; }
+.date-video-toggle { position: absolute; z-index: 4; top: 18px; right: 18px; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(145,55,79,.18); border-radius: 50%; padding: 0; color: var(--rose-deep); background: rgba(255,250,246,.94); box-shadow: 0 8px 20px rgba(53,26,36,.16); transition: transform .2s ease, background .2s ease; }
+.date-video-toggle:hover { transform: scale(1.06); }
 .date-video-toggle:hover, .date-video-toggle:focus-visible { background: white; }
 .date-video-toggle:disabled { cursor: not-allowed; opacity: .7; }
-.date-video-icon { font-size: 10px; }
+.date-video-icon { font-size: 13px; }
 .date-plan { max-width: 420px; margin: 35px auto; padding: 25px; background: #fff4f0; text-align: left; }
 .date-plan .kicker { margin-bottom: 17px; }
 .date-question { margin: -4px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
