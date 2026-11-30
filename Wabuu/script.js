@@ -118,11 +118,12 @@ document.querySelectorAll("img[data-fallback]").forEach((image) => {
 function showMemory(index) {
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
-  const isPortraitMemory = activeMemoryIndex === 0;
+  const isLongMemory = activeMemoryIndex < 2;
   memoryDialog.classList.toggle("show-long-story", activeMemoryIndex < 2);
-  memoryDialog.classList.toggle("show-full-memory", isPortraitMemory);
-  memoryDialogCard.classList.toggle("show-full-memory", isPortraitMemory);
-  memoryDialogPhoto.classList.toggle("show-full-frame", isPortraitMemory);
+  memoryDialog.classList.toggle("show-full-memory", isLongMemory);
+  memoryDialogCard.classList.toggle("show-full-memory", isLongMemory);
+  memoryDialogPhoto.classList.toggle("show-full-frame", isLongMemory);
+  memoryDialogPhoto.classList.toggle("show-second-frame", activeMemoryIndex === 1);
   memoryDialogImage.src = memory.image;
   memoryDialogImage.alt = memory.alt;
   memoryDialogTitle.textContent = memory.title;
