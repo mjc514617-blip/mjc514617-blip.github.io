@@ -73,6 +73,10 @@ em { color: var(--rose); font-style: italic; }
 .memory-photo img { object-position: center top; }
 .memory-card-offset .memory-photo { height: 340px; }
 .memory-card-wide .memory-photo { height: 300px; }
+@media (min-width: 701px) {
+  .memory-card-offset .memory-photo img,
+  .memory-card-wide .memory-photo img { object-position: center; }
+}
 .memory-card figcaption { padding: 17px 7px 0; }
 .memory-card figcaption span { display: block; margin-bottom: 8px; color: var(--rose); font-size: 10px; letter-spacing: .13em; }
 .memory-card strong { display: block; font: 500 19px/1.25 "Playfair Display", Georgia, serif; }
