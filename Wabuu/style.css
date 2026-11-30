@@ -101,6 +101,12 @@ em { color: var(--rose); font-style: italic; }
 .show-full-memory .memory-dialog-story > p:last-of-type { text-align: justify; }
 .memory-dialog-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; }
 .memory-dialog-nav .text-button:disabled { opacity: .4; cursor: not-allowed; }
+@media (min-width: 701px) {
+  .memory-dialog.show-full-memory { height: min(700px, calc(100dvh - 32px)); overflow: hidden; }
+  .memory-dialog.show-full-memory .memory-dialog-card { height: 100%; }
+  .memory-dialog.show-full-memory .memory-dialog-photo.show-full-frame { align-self: center; }
+  .memory-dialog.show-full-memory .memory-dialog-story { height: 100%; min-height: 0; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
+}
 .timeline-section { padding: 35px 0 120px; }
 .memory-timeline { position: relative; max-width: 700px; margin: 0 auto; padding: 0; list-style: none; }
 .memory-timeline::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 19px; width: 1px; background: var(--line); }

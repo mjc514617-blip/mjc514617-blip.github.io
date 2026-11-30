@@ -64,7 +64,7 @@ It was our very first time stepping into a photobooth together, and though they 
 
 I never imagined a handful of photographs could carry so much meaning, yet these will always remind me of the profound happiness I felt that day. Looking back, I am grateful not only for the birthday memories themselves, but even more so that I had the privilege of sharing them with you.
 
-My dearest hope is that this is merely the first of countless photobooth sessions, lighthearted poses, genuine smiles, and beautiful memories we will gather along the way.
+Little did we know that this very first photobooth would be followed by so many more. From lighthearted poses to genuine smiles, every photograph holds a cherished memory I will forever treasure.
 
 If I were given the chance to relive that day, I would still choose to spend every moment of it with you.`
   },
@@ -111,6 +111,7 @@ function showMemory(index) {
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
   const isPortraitMemory = activeMemoryIndex === 0;
+  memoryDialog.classList.toggle("show-full-memory", isPortraitMemory);
   memoryDialogCard.classList.toggle("show-full-memory", isPortraitMemory);
   memoryDialogPhoto.classList.toggle("show-full-frame", isPortraitMemory);
   memoryDialogImage.src = memory.image;
