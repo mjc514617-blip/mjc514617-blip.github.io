@@ -36,7 +36,7 @@ h1, h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight
 h1 { font-size: clamp(3.5rem, 7vw, 6.5rem); }
 h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 em { color: var(--rose); font-style: italic; }
-.intro { max-width: 450px; margin: 26px 0 32px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+.intro { max-width: 450px; margin: 26px 0 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 99px; min-height: 52px; padding: 14px 23px; font-size: 13px; font-weight: 700; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
 .button:hover, .button:focus-visible { transform: translateY(-3px); }
 .button-primary { color: white; background: var(--rose-deep); box-shadow: 0 14px 25px rgba(145,55,79,.2); }
