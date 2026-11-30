@@ -68,14 +68,16 @@ em { color: var(--rose); font-style: italic; }
 .memory-open:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px; }
 .memory-card-tall { transform: rotate(-2deg); }
 .memory-card-offset { margin-top: 75px; transform: rotate(2.5deg); }
-.memory-card-wide { grid-column: span 2; width: 57%; justify-self: center; transform: rotate(-1deg); margin-top: 28px; }
+.memory-card-flower { margin-top: 28px; transform: rotate(-1deg); }
+.memory-card-upcoming { margin-top: 78px; transform: rotate(2deg); }
 .memory-photo { height: 390px; }
 .memory-photo img { object-position: center top; }
 .memory-card-offset .memory-photo { height: 340px; }
-.memory-card-wide .memory-photo { height: 300px; }
+.memory-card-flower .memory-photo,
+.memory-card-upcoming .memory-photo { height: 340px; }
 @media (min-width: 701px) {
   .memory-card-offset .memory-photo img,
-  .memory-card-wide .memory-photo img { object-position: center; }
+  .memory-card-flower .memory-photo img { object-position: center; }
 }
 .memory-card figcaption { padding: 17px 7px 0; }
 .memory-card figcaption span { display: block; margin-bottom: 8px; color: var(--rose); font-size: 10px; letter-spacing: .13em; }
@@ -90,13 +92,10 @@ em { color: var(--rose); font-style: italic; }
 .memory-dialog[open] { animation: memory-dialog-in .28s ease both; }
 @keyframes memory-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .memory-dialog-card { position: relative; display: grid; grid-template-columns: 1fr .9fr; align-items: stretch; min-height: 430px; }
-.memory-dialog-card.show-full-memory { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); min-height: 0; }
-.memory-dialog-card.show-second-memory { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); }
 .memory-dialog-close { position: absolute; z-index: 4; top: 14px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--rose-deep); background: rgba(255,255,255,.9); font-size: 25px; line-height: 1; }
 .memory-dialog-photo { min-height: 430px; background: #f2dedc; box-shadow: none; }
 .memory-dialog-photo::before { inset: 12px; }
 .memory-dialog-photo.show-full-frame { display: block; min-height: 0; height: auto; align-self: start; aspect-ratio: 563 / 788; background: #f2dedc; }
-.memory-dialog-photo.show-full-frame.show-second-frame { aspect-ratio: 3 / 4; }
 .memory-dialog-photo.show-full-frame::before,
 .memory-dialog-photo.show-full-frame .photo-note { display: none; }
 .memory-dialog-photo.show-full-frame img { position: relative; inset: auto; display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -110,7 +109,8 @@ em { color: var(--rose); font-style: italic; }
 @media (min-width: 701px) {
   .memory-dialog.show-long-story { height: min(700px, calc(100dvh - 32px)); overflow: hidden; }
   .memory-dialog.show-long-story .memory-dialog-card { height: 100%; }
-  .memory-dialog.show-long-story .memory-dialog-photo.show-full-frame { align-self: center; }
+  .memory-dialog-card.show-second-memory { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); }
+  .memory-dialog.show-long-story .memory-dialog-photo.show-full-frame { align-self: center; max-width: 100%; max-height: calc(100% - 32px); }
   .memory-dialog.show-long-story .memory-dialog-photo:not(.show-full-frame) { align-self: center; height: min(515px, calc(100% - 32px)); min-height: 0; }
   .memory-dialog.show-long-story .memory-dialog-story { height: 100%; min-height: 0; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
 }
@@ -231,13 +231,12 @@ em { color: var(--rose); font-style: italic; }
   .scroll-cue { bottom: 28px; }
   .memories-section, .invitation-section { padding: 80px 0 95px; }
   .memory-grid { gap: 17px; }
-  .memory-card-wide { width: 75%; }
   .memory-photo { height: 330px; }
   .memory-card-offset .memory-photo { height: 285px; }
-  .memory-card-wide .memory-photo { height: 260px; }
+  .memory-card-flower .memory-photo,
+  .memory-card-upcoming .memory-photo { height: 285px; }
   .memory-card strong { font-size: 16px; }
   .memory-dialog-card { grid-template-columns: 1fr; }
-  .memory-dialog-card.show-full-memory { grid-template-columns: 1fr; }
   .memory-dialog-photo { min-height: 300px; max-height: 42dvh; }
   .memory-dialog-photo.show-full-frame {
     display: block;
@@ -274,12 +273,14 @@ em { color: var(--rose); font-style: italic; }
   #musicLabel { display: none; }
   .hero-photo { min-height: 330px; }
   .memory-grid { display: block; }
-  .memory-card, .memory-card-offset, .memory-card-wide { width: 87%; margin: 0 auto 30px; }
+  .memory-card, .memory-card-offset, .memory-card-flower, .memory-card-upcoming { width: 87%; margin: 0 auto 30px; }
   .memory-photo { height: 360px; }
   .memory-card-offset .memory-photo,
-  .memory-card-wide .memory-photo { height: 320px; }
+  .memory-card-flower .memory-photo,
+  .memory-card-upcoming .memory-photo { height: 320px; }
   .memory-card-offset { transform: rotate(2deg); }
-  .memory-card-wide { transform: rotate(-1deg); }
+  .memory-card-flower { transform: rotate(-1deg); }
+  .memory-card-upcoming { transform: rotate(2deg); }
   .choice-buttons .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

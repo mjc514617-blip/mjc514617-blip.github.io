@@ -56,8 +56,9 @@ const memoryNext = document.getElementById("memoryNext");
 const memories = [
   {
     image: "images/memory-01.jpg",
-    alt: "A favorite memory together",
-    title: "The kind of happy that lingers.",
+    alt: "Our first photobooth and birthday memory",
+    title: "The World That Lingers",
+    photoAspectRatio: "563 / 788",
     story: `This remains one of those cherished memories I will always look back upon with the warmest smile. It was far more than an ordinary day, it was my birthday and simply by being there, you made it infinitely more special.
 
 It was our very first time stepping into a photobooth together, and though they are just a few small snapshots, they captured something I will forever hold dear: a fleeting moment of us laughing, smiling, and simply delighting in each other’s company.
@@ -70,8 +71,9 @@ If I were given the chance to relive that day, I would still choose to spend eve
   },
   {
     image: "images/memory-02.jpg",
-    alt: "A favorite memory together",
-    title: "Our little world, our own pace.",
+    alt: "A favorite memory together outdoors",
+    title: "Our Little World, Our Own Pace",
+    photoAspectRatio: "3 / 4",
     story: `There is something remarkable about being with you that makes everything else feel effortlessly less important. Whenever we are together, the noise of the outside world fades away, leaving me free to simply savor the present moment. Regardless of where we go, what we do, or how much time we have, even the simplest moments become treasures worth keeping.
 
 Looking back at these photographs reminds me how wonderful it is to have someone with whom I can share both the grand milestones and the quiet details of life. The spontaneous laughter, the peaceful silences, the small adventures, and even the moments spent doing nothing at all become extraordinary simply because I am experiencing them beside you.
@@ -84,9 +86,37 @@ For at the end of the day, it has never truly been about where we are it has alw
   },
   {
     image: "images/memory-03.jpg",
-    alt: "A favorite memory together",
-    title: "Here is to all the ones still to come.",
-    story: "This page holds a little space for the memories we haven’t made yet. I’m excited for the simple plans, unexpected laughs, and new stories waiting for us."
+    alt: "You holding a flower on our anniversary",
+    title: "A Flower, A Day, and You 🌷",
+    photoAspectRatio: "941 / 1672",
+    story: `There is something about this day that will forever hold a sacred place in my heart. Another anniversary, another cherished chapter added to our story, and another quiet reminder of how fortunate I am to have you by my side.
+
+Seeing you holding that flower makes this photograph all the more precious to me. It was such an effortless, simple moment, yet whenever I look upon it, I am reminded of how radiant that day truly was and how deeply I treasured sharing it with you.
+
+At times, I find myself wishing I could pause moments like these, if only to linger a little longer and take everything in—your smile, the quiet details, the warmth of being together, and the joy of celebrating another year of us.
+
+As the years unfold, my dearest hope is that we continue to find reasons to celebrate, appreciate, and cherish one another in all the subtle ways that matter most. While I cannot know all that the future holds, I know with certainty that creating more memories with you is something I will forever look forward to.
+
+The flower may eventually fade, yet the memory of that day and the profound happiness of sharing it with you will remain etched in my heart forever. 💚💚💚`
+  },
+  {
+    image: "images/memory-04.jpg",
+    alt: "A photo from our next date, to be added",
+    title: "Here's to All the Ones Still to Come",
+    photoAspectRatio: null,
+    story: `There is still so much waiting for us beyond these cherished memories. New places to discover, flavors to savor, photographs to capture, laughter to share, and countless moments that will one day become stories we look back upon with a smile.
+
+Perhaps, by the time you are reading these words, we will have already created another beautiful memory together. A new day to hold dear, another quiet adventure woven into our story, and one more reason to be endlessly grateful that we have one another.
+
+My wish is for this little space to be far more than a mere archive of the past. I hope it remains a living home where we continue adding pieces of our story one date, one adventure, and one radiant moment at a time.
+
+When our next unhurried date unfolds, I hope we can return here, look through the photographs we captured, reminisce over the laughter we shared, and add yet another chapter to this collection.
+
+While I may not know the exact shape our upcoming memories will take, my heart is already eager to create them alongside you.
+
+These pages await our next little adventure, and it is my dearest hope that we will have endless reasons to return and fill them.
+
+Here is to today, to tomorrow, and to all the extraordinary moments still patiently waiting for us.`
   }
 ];
 let activeMemoryIndex = 0;
@@ -115,16 +145,22 @@ document.querySelectorAll("img[data-fallback]").forEach((image) => {
   });
 });
 
+memoryDialogImage.addEventListener("load", () => {
+  memoryDialogPhoto.classList.remove("image-missing");
+});
+memoryDialogImage.addEventListener("error", () => {
+  memoryDialogPhoto.classList.add("image-missing");
+});
+
 function showMemory(index) {
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
-  const isLongMemory = activeMemoryIndex < 2;
-  memoryDialog.classList.toggle("show-long-story", activeMemoryIndex < 2);
-  memoryDialog.classList.toggle("show-full-memory", isLongMemory);
-  memoryDialogCard.classList.toggle("show-full-memory", isLongMemory);
+  const hasLongStory = memory.story.includes("\n\n");
   memoryDialogCard.classList.toggle("show-second-memory", activeMemoryIndex === 1);
-  memoryDialogPhoto.classList.toggle("show-full-frame", isLongMemory);
-  memoryDialogPhoto.classList.toggle("show-second-frame", activeMemoryIndex === 1);
+  memoryDialog.classList.toggle("show-long-story", hasLongStory);
+  memoryDialogPhoto.classList.toggle("show-full-frame", Boolean(memory.photoAspectRatio));
+  memoryDialogPhoto.style.aspectRatio = memory.photoAspectRatio || "";
+  memoryDialogPhoto.classList.remove("image-missing");
   memoryDialogImage.src = memory.image;
   memoryDialogImage.alt = memory.alt;
   memoryDialogTitle.textContent = memory.title;
