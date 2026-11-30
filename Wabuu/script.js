@@ -72,7 +72,15 @@ If I were given the chance to relive that day, I would still choose to spend eve
     image: "images/memory-02.jpg",
     alt: "A favorite memory together",
     title: "Our little world, our own pace.",
-    story: "I love looking back at this and remembering how good it feels to share a moment with you. Wherever we go, being together is what makes it meaningful."
+    story: `There is something remarkable about being with you that makes everything else feel effortlessly less important. Whenever we are together, the noise of the outside world fades away, leaving me free to simply savor the present moment. Regardless of where we go, what we do, or how much time we have, even the simplest moments become treasures worth keeping.
+
+Looking back at these photographs reminds me how wonderful it is to have someone with whom I can share both the grand milestones and the quiet details of life. The spontaneous laughter, the peaceful silences, the small adventures, and even the moments spent doing nothing at all become extraordinary simply because I am experiencing them beside you.
+
+That is what I cherish most about us, we have never needed elaborate plans or distant destinations to create lasting memories. Often, all we truly require is each other’s company, a quiet stretch of time, and the freedom to move through life at our own unhurried pace.
+
+Wherever life may lead us, my dearest hope is that we never lose this quiet sanctuary we have built together, a place where we can be wholly ourselves, gather lighthearted memories, find joy in the simplest things, and continue choosing one another every step of the way.
+
+For at the end of the day, it has never truly been about where we are it has always been about being there with you.💚`
   },
   {
     image: "images/memory-03.jpg",
@@ -111,6 +119,7 @@ function showMemory(index) {
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
   const isPortraitMemory = activeMemoryIndex === 0;
+  memoryDialog.classList.toggle("show-long-story", activeMemoryIndex < 2);
   memoryDialog.classList.toggle("show-full-memory", isPortraitMemory);
   memoryDialogCard.classList.toggle("show-full-memory", isPortraitMemory);
   memoryDialogPhoto.classList.toggle("show-full-frame", isPortraitMemory);

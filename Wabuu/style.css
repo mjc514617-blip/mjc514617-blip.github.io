@@ -98,14 +98,15 @@ em { color: var(--rose); font-style: italic; }
 .memory-dialog-story .kicker { margin-bottom: 15px; }
 .memory-dialog-story h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .memory-dialog-story > p:last-of-type { margin: 20px 0 0; color: var(--muted); font: 15px/1.9 "DM Sans", Arial, sans-serif; white-space: pre-line; }
-.show-full-memory .memory-dialog-story > p:last-of-type { text-align: justify; }
+.show-long-story .memory-dialog-story > p:last-of-type { text-align: justify; }
 .memory-dialog-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; }
 .memory-dialog-nav .text-button:disabled { opacity: .4; cursor: not-allowed; }
 @media (min-width: 701px) {
-  .memory-dialog.show-full-memory { height: min(700px, calc(100dvh - 32px)); overflow: hidden; }
-  .memory-dialog.show-full-memory .memory-dialog-card { height: 100%; }
-  .memory-dialog.show-full-memory .memory-dialog-photo.show-full-frame { align-self: center; }
-  .memory-dialog.show-full-memory .memory-dialog-story { height: 100%; min-height: 0; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
+  .memory-dialog.show-long-story { height: min(700px, calc(100dvh - 32px)); overflow: hidden; }
+  .memory-dialog.show-long-story .memory-dialog-card { height: 100%; }
+  .memory-dialog.show-long-story .memory-dialog-photo.show-full-frame { align-self: center; }
+  .memory-dialog.show-long-story .memory-dialog-photo:not(.show-full-frame) { align-self: center; height: min(515px, calc(100% - 32px)); min-height: 0; }
+  .memory-dialog.show-long-story .memory-dialog-story { height: 100%; min-height: 0; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
 }
 .timeline-section { padding: 35px 0 120px; }
 .memory-timeline { position: relative; max-width: 700px; margin: 0 auto; padding: 0; list-style: none; }
