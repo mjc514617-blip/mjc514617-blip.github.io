@@ -10,6 +10,10 @@ const backToQuestion = document.getElementById("backToQuestion");
 const dateForm = document.getElementById("dateForm");
 const dateChoice = document.getElementById("dateChoice");
 const timeChoice = document.getElementById("timeChoice");
+const dateVideo = document.getElementById("dateVideo");
+const dateVideoToggle = document.getElementById("dateVideoToggle");
+const dateVideoIcon = document.getElementById("dateVideoIcon");
+const dateVideoLabel = document.getElementById("dateVideoLabel");
 const timeTrigger = document.getElementById("timeTrigger");
 const timePicker = document.getElementById("timePicker");
 const timeOk = document.getElementById("timeOk");
@@ -41,11 +45,12 @@ const savePlanButton = document.getElementById("savePlanButton");
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
+const musicNote = document.getElementById("musicNote");
 const memoryDialog = document.getElementById("memoryDialog");
-const memoryDialogCard = document.querySelector(".memory-dialog-card");
 const memoryDialogClose = document.getElementById("memoryDialogClose");
 const memoryDialogPhoto = document.getElementById("memoryDialogPhoto");
 const memoryDialogImage = document.getElementById("memoryDialogImage");
+const memoryDialogStory = document.querySelector(".memory-dialog-story");
 const memoryDialogNumber = document.getElementById("memoryDialogNumber");
 const memoryDialogTitle = document.getElementById("memoryDialogTitle");
 const memoryDialogText = document.getElementById("memoryDialogText");
@@ -153,11 +158,12 @@ memoryDialogImage.addEventListener("error", () => {
 });
 
 function showMemory(index) {
+  const dialogWasOpen = memoryDialog.open;
   activeMemoryIndex = (index + memories.length) % memories.length;
   const memory = memories[activeMemoryIndex];
   const hasLongStory = memory.story.includes("\n\n");
-  memoryDialogCard.classList.toggle("show-second-memory", activeMemoryIndex === 1);
   memoryDialog.classList.toggle("show-long-story", hasLongStory);
+  memoryDialog.classList.toggle("show-full-frame", Boolean(memory.photoAspectRatio));
   memoryDialogPhoto.classList.toggle("show-full-frame", Boolean(memory.photoAspectRatio));
   memoryDialogPhoto.style.aspectRatio = memory.photoAspectRatio || "";
   memoryDialogPhoto.classList.remove("image-missing");
@@ -168,7 +174,15 @@ function showMemory(index) {
   memoryDialogText.textContent = memory.story;
   memoryPrevious.disabled = activeMemoryIndex === 0;
   memoryNext.disabled = activeMemoryIndex === memories.length - 1;
+  if (dialogWasOpen) memoryDialogTitle.focus({ preventScroll: true });
   memoryDialog.showModal();
+  memoryDialog.scrollTop = 0;
+  memoryDialogStory.scrollTop = 0;
+  requestAnimationFrame(() => {
+    if (!memoryDialog.open) return;
+    memoryDialog.scrollTop = 0;
+    memoryDialogStory.scrollTop = 0;
+  });
 }
 
 document.querySelectorAll(".memory-open").forEach((button) => {
@@ -228,7 +242,7 @@ maybeButton.addEventListener("click", () => {
   maybeButton.style.setProperty("--dodge-x", `${move.x}px`);
   maybeButton.style.setProperty("--dodge-y", `${move.y}px`);
   maybeButton.classList.add("dodging");
-  maybeResponse.textContent = "Hehe, that button is walking away in style 🙈";
+  maybeResponse.textContent = "Hehe, looks like the \"No\" button has other plans. 🙈 Maybe it's a little sign that we're meant to say yes? HAHAHA!";
   maybeButton.textContent = "Nope, try again 🙈";
 });
 
@@ -246,6 +260,11 @@ yesButton.addEventListener("click", () => {
   invitation.classList.add("hidden");
   celebration.classList.remove("hidden");
   celebration.querySelector(".reveal").classList.add("visible");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dateVideo.play().catch((error) => {
+      console.error("Unable to start the date video.", error);
+    });
+  }
   celebration.scrollIntoView({ behavior: "smooth", block: "start" });
   for (let index = 0; index < 28; index += 1) {
     window.setTimeout(createHeart, index * 90);
@@ -253,9 +272,37 @@ yesButton.addEventListener("click", () => {
 });
 
 backToQuestion.addEventListener("click", () => {
+  dateVideo.pause();
   celebration.classList.add("hidden");
   invitation.classList.remove("hidden");
   invitation.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function updateDateVideoControl(isPlaying) {
+  dateVideoToggle.setAttribute("aria-pressed", String(isPlaying));
+  dateVideoToggle.setAttribute("aria-label", isPlaying ? "Pause date video" : "Play date video");
+  dateVideoIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+  dateVideoLabel.textContent = isPlaying ? "Pause video" : "Play video";
+}
+
+dateVideo.addEventListener("play", () => updateDateVideoControl(true));
+dateVideo.addEventListener("pause", () => updateDateVideoControl(false));
+dateVideo.addEventListener("error", () => {
+  dateVideo.closest(".date-photo").classList.add("video-error");
+  dateVideoToggle.disabled = true;
+  dateVideoToggle.setAttribute("aria-label", "Date video could not be loaded");
+  dateVideoLabel.textContent = "Video unavailable";
+});
+dateVideoToggle.addEventListener("click", async () => {
+  if (dateVideo.paused) {
+    try {
+      await dateVideo.play();
+    } catch (error) {
+      console.error("Unable to play the date video.", error);
+    }
+  } else {
+    dateVideo.pause();
+  }
 });
 
 dateForm.addEventListener("submit", (event) => {
@@ -356,20 +403,25 @@ editChoices.addEventListener("click", () => {
   keepsakeNote.classList.add("hidden");
 });
 
+function updateMusicState(isPlaying) {
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicToggle.setAttribute("aria-label", isPlaying ? "Pause optional background music" : "Play optional background music");
+  musicLabel.textContent = isPlaying ? "pause our song" : "play our song";
+  musicNote.hidden = !isPlaying;
+}
+
+music.addEventListener("play", () => updateMusicState(true));
+music.addEventListener("pause", () => updateMusicState(false));
+
 musicToggle.addEventListener("click", async () => {
   if (music.paused) {
     try {
       await music.play();
-      musicToggle.setAttribute("aria-pressed", "true");
-      musicLabel.textContent = "pause our song";
     } catch {
       musicLabel.textContent = "add audio/our-song.mp3";
+      musicToggle.setAttribute("aria-label", "Add audio/our-song.mp3 to enable background music");
     }
-  } else {
-    music.pause();
-    musicToggle.setAttribute("aria-pressed", "false");
-    musicLabel.textContent = "play our song";
-  }
+  } else music.pause();
 });
 
 function createHeart() {

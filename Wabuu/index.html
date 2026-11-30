@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff8f6">
   <title>A Little Surprise, Just for You</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261130e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -15,9 +15,12 @@
 
   <header class="site-header">
     <a class="brand" href="#welcome" aria-label="Back to the beginning">for my favorite person <span>♡</span></a>
-    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play optional background music">
-      <span aria-hidden="true">♫</span> <span id="musicLabel">play our song</span>
-    </button>
+    <div class="music-control">
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play optional background music">
+        <span aria-hidden="true">♫</span> <span id="musicLabel">play our song</span>
+      </button>
+      <span class="music-note" id="musicNote" aria-live="polite" hidden>A song that reminds me of you</span>
+    </div>
   </header>
 
   <main>
@@ -25,7 +28,7 @@
       <div class="hero-copy reveal">
         <p class="kicker">A LITTLE SOMETHING FOR YOU</p>
         <h1>Hey, my<br><em>favorite person...</em></h1>
-        <p class="intro">I made you a tiny corner of the internet, filled with a few of my favorite things: you, us, and the memories still waiting to happen.</p>
+        <p class="intro">A quiet little corner of the internet made just for you, filled with my favorite things: you, me, us, and every cherished memory that makes our story so special. Here is to the moments we hold close, and all the beautiful ones still to come.</p>
       </div>
       <div class="hero-photo photo-placeholder reveal" data-label="Add your favorite photo here">
         <!-- Replace the src below with a local image such as images/hero.jpg. -->
@@ -40,7 +43,11 @@
       <div class="section-heading reveal">
         <p class="kicker">CHAPTER ONE</p>
         <h2>Little moments,<br><em>big feelings.</em></h2>
-        <p>Some of my favorite memories have one very important thing in common.</p>
+        <div class="memory-intro-copy">
+          <p>Every single one of my favorite memories shares one essential truth: <strong>YOU.</strong></p>
+          <p>Whether it is a grand milestone, a spontaneous little adventure, or a quiet, ordinary day, everything becomes infinitely more meaningful simply because I get to share it with you. Looking back on these moments reminds me that it has never truly been about where we go or what we do, but rather the person walking beside me.</p>
+          <p>And in every memory I hold dearest, that person has always been you.</p>
+        </div>
       </div>
       <div class="memory-grid">
         <figure class="memory-card memory-card-tall reveal">
@@ -79,7 +86,7 @@
         </div>
         <div class="memory-dialog-story">
           <p class="kicker" id="memoryDialogNumber">A MEMORY TO KEEP</p>
-          <h2 id="memoryDialogTitle"></h2>
+          <h2 id="memoryDialogTitle" tabindex="-1"></h2>
           <p id="memoryDialogText"></p>
           <div class="memory-dialog-nav">
             <button class="text-button" id="memoryPrevious" type="button">← Previous</button>
@@ -235,10 +242,15 @@
           <button class="text-button" id="backToQuestion" type="button">Read my question again <span aria-hidden="true">↩</span></button>
         </div>
         <div class="date-photo photo-placeholder">
-          <!-- Optional: replace with images/date.jpg for a date-themed photo. -->
-          <img src="images/date.jpg" alt="A photo representing our next date" data-fallback="date">
+          <video class="date-video" id="dateVideo" muted loop playsinline preload="none" aria-label="A short video from our time together">
+            <source src="images/date.mp4" type="video/mp4">
+          </video>
           <div class="photo-note"><span>✦</span><br>our next<br>little adventure</div>
           <span class="photo-stamp">save the date</span>
+          <button class="date-video-toggle" id="dateVideoToggle" type="button" aria-label="Play date video" aria-pressed="false">
+            <span class="date-video-icon" id="dateVideoIcon" aria-hidden="true">▶</span>
+            <span id="dateVideoLabel">Play video</span>
+          </button>
         </div>
       </div>
     </section>
@@ -249,6 +261,6 @@
     <!-- Optional: add a local file at audio/our-song.mp3, or change this source. -->
     <source src="audio/our-song.mp3" type="audio/mpeg">
   </audio>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261130e"></script>
 </body>
 </html>
