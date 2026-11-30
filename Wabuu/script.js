@@ -58,7 +58,15 @@ const memories = [
     image: "images/memory-01.jpg",
     alt: "A favorite memory together",
     title: "The kind of happy that lingers.",
-    story: "This is one of those moments I can look back on and smile. I’m grateful we got to share it, and I hope we keep making memories that feel just as special."
+    story: `This remains one of those cherished memories I will always look back upon with the warmest smile. It was far more than an ordinary day, it was my birthday and simply by being there, you made it infinitely more special.
+
+It was our very first time stepping into a photobooth together, and though they are just a few small snapshots, they captured something I will forever hold dear: a fleeting moment of us laughing, smiling, and simply delighting in each other’s company.
+
+I never imagined a handful of photographs could carry so much meaning, yet these will always remind me of the profound happiness I felt that day. Looking back, I am grateful not only for the birthday memories themselves, but even more so that I had the privilege of sharing them with you.
+
+My dearest hope is that this is merely the first of countless photobooth sessions, lighthearted poses, genuine smiles, and beautiful memories we will gather along the way.
+
+If I were given the chance to relive that day, I would still choose to spend every moment of it with you.`
   },
   {
     image: "images/memory-02.jpg",
